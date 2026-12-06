@@ -18,3 +18,7 @@ Thumbs.db
 .idea/
 *.swp
 *~
+
+# Local reruns and LearnUs files
+/results/reproduced/
+/submission/

@@ -53,3 +53,20 @@ tests/test_sort.out: tests/test_sort.c src/sort.c src/sort.h
 clean:
 	rm -f src/*.out tests/*.out
 	rm -rf src/__pycache__ tests/__pycache__
+
+# Pathfinding comparison project.
+PYTHON ?= python3
+MAPS ?= data/maps.jsonl
+RESULTS ?= results/reproduced
+MAP_ID ?= 20x20-p20-01
+
+.PHONY: demo-pathfinding benchmark-pathfinding generate-pathfinding-maps
+
+demo-pathfinding:
+	@"$(PYTHON)" src/pathfinding_benchmark.py --maps "$(MAPS)" --demo "$(MAP_ID)"
+
+benchmark-pathfinding:
+	@"$(PYTHON)" src/pathfinding_benchmark.py --maps "$(MAPS)" --output "$(RESULTS)"
+
+generate-pathfinding-maps:
+	@"$(PYTHON)" src/pathfinding_maps.py --output "$(MAPS)"
